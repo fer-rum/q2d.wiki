@@ -22,3 +22,4 @@
 
 # Ideas
 * Custom labels for schematic elements
+* Improved wire routing
