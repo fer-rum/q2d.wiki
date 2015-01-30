@@ -5,9 +5,9 @@
 * Creating Categories
 * Adding component instances to schematic
 * Connecting components via wires
+* Saving projects and their documents
 
 # Planned (Priority)
-* Saving projects and their documents
 * Loading projects and their documents
  * Load related component hierarchy as well
 * MNetlist export
