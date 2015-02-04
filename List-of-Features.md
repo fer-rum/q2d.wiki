@@ -6,10 +6,10 @@
 * Adding component instances to schematic
 * Connecting components via wires
 * Saving projects and their documents
-
-# Planned (Priority)
 * Loading projects and their documents
  * Load related component hierarchy as well
+
+# Planned (Priority)
 * MNetlist export
 * Integration of minisat
 * Back annotation
