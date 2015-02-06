@@ -66,12 +66,12 @@ Will result in the individual configuration bits
   ],
 "configBits":
   [
-    {"name":"blockA", "size":32},
-    {"name":"blockB", "size":16}
+    {"name":"blockA", "size":2},
+    {"name":"blockB", "size":8}
   ],
 "functions":
   [
-    "output = (input0 and input1) or (block0_0 xor (not block1_0 nand input1))"
+    "output = (input0 and input1) or (blockA_0 xor (not blockB_5 nand input1))"
   ]
 }
 ````
