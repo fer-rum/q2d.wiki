@@ -8,9 +8,9 @@ The main descriptor file is a regular JSON file containing an object with the fo
 * **symbolFile** (String) is the path to a file in the plain SVG format, showing the schematic symbol
   * **Note:** different components may share the same symbol file
   * The symbol file does not need to contain the port symbols. They will be added by _q2d_ itself
-* **ports** (Array) contains the description of all ports a component of the described type has
-* **configBits** (Array of Objects) contains all groups of configuration bits a component of the described type has
-* **functions** (Array of Strings) lists all boolean functions that are fulfilled by a component of the described type
+* **ports** (Array) contains the description of all ports a component of the described type has. (See below)
+* **configBits** (Array of Objects) contains all groups of configuration bits a component of the described type has. (See below)
+* **functions** (Array of Strings) lists all boolean functions that are fulfilled by a component of the described type. (See below)
 
 #### ports
 * **name** (String) the name of this port
