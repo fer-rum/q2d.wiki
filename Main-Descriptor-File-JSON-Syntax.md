@@ -1,0 +1,77 @@
+**Note:** All paths are relative to the base directory of the descriptor file itself.
+**Convention:** All lowercase is preferred. In case of multiple words, CamelCase is preferred.
+
+The main descriptor file is a regular JSON file containing an object with the following JSON Fields:
+
+* **name** (String) is the name of the component type that is described by this file
+  * By default instances of this component type will be named after thy type, followed by an incremental index
+* **symbolFile** (String) is the path to a file in the plain SVG format, showing the schematic symbol
+  * **Note:** different components may share the same symbol file
+  * The symbol file does not need to contain the port symbols. They will be added by _q2d_ itself
+* **ports** (Array) contains the description of all ports a component of the described type has
+* **configBits** (Array of Objects) contains all groups of configuration bits a component of the described type has
+* **functions** (Array of Strings) lists all boolean functions that are fulfilled by a component of the described type
+
+#### ports
+* **name** (String) the name of this port
+  * **Note:** make sure the name of the port is unique within this descriptor file
+* **direction** (String) specifies wether the port is an _input_ port (data flows from the outside into the component) or an _output_ port (data flows from the component to the outside world)
+  * Allowed values are ````"in"```` and ````"out"````. Capitalization does not matter, so e.g. ````"In"```` or ````"IN"```` are fine too.
+  * Combined ````"inout"```` ports (like in VHDL) are recognized, but not fully supported
+    * These kind of ports are just a time-multiplexed way of alternating between an _input_ and an _output_ port.
+    * **Advice:** _inout_ ports should be split into an _input_ and an _output_ port
+* **pos** (Object) describes the position of the center of a port in the symbol file, relative to the symbol files origin.
+  * A position is an object, containing the fields ````"x"```` and ````"y"```` as integers.
+  * **Note:** Be aware of different coordinate system orientations used by different tools. It is strongly advised to test the correct instantiation of the created component before distribution.
+
+#### configBits
+* **name** (String) is the name of a group of configuration bits
+  * The name of an individual configuration bit will be created by adding an underscore and an incremental, zero-based index to the group name (see example below).
+* **size** (Integer) indicates how many bits are in a configuration bit group
+  * **Note:** a size below 1 will result in the group being ignored
+
+**Example:**
+````json
+{"name":"myGroup", "size":2}
+````
+Will result in the individual configuration bits 
+````myGroup_0```` and ````myGroup_1```` to be valid.
+
+#### functions
+* The strings in this array represent a boolean function fulfilled by the component each.
+  * The left hand side of the equals sign has to be an _output port name_.
+  * The right hand side is an boolean expression
+    * Valid variables are either _input port names_ or _configuration bit names_
+      * **Note:** Names of configuration bit groups are _not_ valid variables
+    * Valid infix operations are:
+      * ````and````, ````nand````
+      * ````or````,  ````nor````
+      * ````xor````, ````xnor````
+    * Valid prefix operations are:
+      * ````not````
+    * Parentheses may be used to priorize expressions
+      * Otherwise expressions will be evaluated left to right
+      * **Advice:** If there might be any doubt about how an expression is evaluated, the use of parentheses is strongly encouraged.
+
+## An example file
+````json
+﻿{
+ "name":"myComponent",
+ "symbolFile":"symbols/mySchematicSymbol.svg",
+ "ports":
+  [
+   {"name":"input0", "direction":"in", "pos":{"x":0, "y":30}},
+   {"name":"input1", "direction":"in", "pos":{"x":0, "y":10}},
+   {"name":"output", "direction":"out", "pos":{"x":50, "y":20}}
+  ],
+"configBits":
+  [
+    {"name":"blockA", "size":32},
+    {"name":"blockB", "size":16}
+  ],
+"functions":
+  [
+    "output = (input0 and input1) or (block0_0 xor (not block1_0 nand input1))"
+  ]
+}
+````
