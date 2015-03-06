@@ -1,6 +1,16 @@
+### Initial remarks
+---
 **Note:** All paths are relative to the base directory of the descriptor file itself.
-**Convention:** All lowercase is preferred. In case of multiple words, CamelCase is preferred.
 
+**Convention:** All lowercase is preferred. In case of multiple words, CamelCase is preferred. 
+
+**Convention:** Names and identifiers may only contain alphanumeric characters and underscores. They must not begin with a number, but may begin with an underscore. 
+
+**Note:** The slash may appear in evaluation results throughout the program. It is a hierarchy seperator and as such reserved for internal use only.
+
+---
+### File contents
+---
 The main descriptor file is a regular JSON file containing an object with the following JSON Fields:
 
 * **name** (String) is the name of the component type that is described by this file
@@ -53,7 +63,9 @@ Will result in the individual configuration bits
       * Otherwise expressions will be evaluated left to right
       * **Advice:** If there might be any doubt about how an expression is evaluated, the use of parentheses is strongly encouraged.
 
+---
 ## An example file
+---
 ````json
 ﻿{
  "name":"myComponent",
