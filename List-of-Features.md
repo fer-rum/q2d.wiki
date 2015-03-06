@@ -8,11 +8,7 @@
 * Saving projects and their documents
 * Loading projects and their documents
  * Load related component hierarchy as well
-
-# Planned (Priority)
-* MNetlist export
-* Integration of minisat
-* Back annotation
+* Mapping of target functions onto circuits
 
 # Planned (Optional)
 * Creating libraries
