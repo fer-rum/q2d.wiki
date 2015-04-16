@@ -36,7 +36,7 @@ Its contents is simple JSON.
 
 **Note:** All paths included in the main descriptor file are treated as relative to the files base directory.
 
-For internal details have a look at the [[Main Descriptor File JSON Syntax]].
+For internal details have a look at the [[Component Descriptor File JSON Syntax]].
 
 ## The symbol file
 The components symbol on the schematic is created from a simple SVG-file.
