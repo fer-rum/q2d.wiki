@@ -50,31 +50,9 @@ Will result in the individual configuration bits
 ````myGroup_0```` and ````myGroup_1```` to be valid.
 
 #### functions
-* The strings in this array represent a boolean function fulfilled by the component each.
-  * The left hand side of the equals sign has to be an _output port name_.
-  * The right hand side is an boolean expression
-    * Valid variables are either _input port names_ or _configuration bit names_
-      * **Note:** Names of configuration bit groups are _not_ valid variables
-    * Valid infix operations are:
-      * ````and````, ````nand````
-      * ````or````,  ````nor````
-      * ````xor````, ````xnor````
-    * Valid prefix operations are:
-      * ````not````
-    * Parentheses may be used to priorize expressions
-      * Otherwise expressions will be evaluated left to right
-      * **Advice:** If there might be any doubt about how an expression is evaluated, the use of parentheses is strongly encouraged.
-    * Alternative notation symbols may be used:
-      * ````!```` or ````~```` instead of ````not````
-      * ````*```` or ````&```` instead of ````and````
-      * ````+```` or ````|```` instead of ````or````
-      * **Advice:** As long as the function string is not excessively long, using a mnemonic notation is to be preferred.
-* Instead of function strings, clause normal forms (CNFs) may be specified as well
-  * Each function string may only contain one clause
-    * Each clause is a set of disjuncted literals
-  * Clauses are to be embedded into square brackets like ````[…]````
-  * Literals are to be seperated by commas
-  * **Note:** Contrary to the strict CNF-definition, _q2d_ can also deal with boolean terms instead of pure literals 
+* The strings in this array represent a boolean term, equation or clause fulfilled by the component each.
+  * For details on how to write these down, refer to the [[Notation of Boolean Formulae]] page
+  * **Note:** Contrary to the strict CNF definition, _q2d_ can also deal with boolean terms instead of pure literals 
   * **Advice:** It is discouraged to use anything but variables and negated variables as literals in the CNF notation
 
 ---
